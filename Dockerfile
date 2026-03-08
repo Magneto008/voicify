@@ -7,13 +7,14 @@ WORKDIR /app
 COPY package*.json ./
 COPY prisma ./prisma
 
-# Install dependencies
 RUN npm install
 
-# Copy the rest of the project
 COPY . .
 
-# Build with env variables available
+# Accept DATABASE_URL during build
+ARG DATABASE_URL
+ENV DATABASE_URL=$DATABASE_URL
+
 RUN NODE_OPTIONS="--max-old-space-size=512" npm run build
 
 EXPOSE 3000
