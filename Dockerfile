@@ -11,12 +11,18 @@ RUN npm install
 
 COPY . .
 
-# Accept DATABASE_URL during build
+# Build arguments
 ARG DATABASE_URL
+ARG BETTER_AUTH_SECRET
+ARG BETTER_AUTH_URL
+
+# Environment variables
 ENV DATABASE_URL=$DATABASE_URL
+ENV BETTER_AUTH_SECRET=$BETTER_AUTH_SECRET
+ENV BETTER_AUTH_URL=$BETTER_AUTH_URL
 
 RUN NODE_OPTIONS="--max-old-space-size=512" npm run build
 
 EXPOSE 3000
 
-CMD ["npm","start"]
+CMD ["npm", "start"]
