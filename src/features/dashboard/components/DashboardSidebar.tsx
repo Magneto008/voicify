@@ -56,7 +56,7 @@ export type DashboardSidebarProps = {
 const mainItems: MenuItem[] = [
   { title: "Dashboard", url: "/", icon: Home },
   { title: "Explore Voices", url: "/projects", icon: LayoutGrid },
-  { title: "Text to speech", url: "/voices", icon: AudioLines },
+  { title: "Text to speech", url: "/text-to-speech", icon: AudioLines },
   { title: "Voice Cloning", url: "/library", icon: Volume2 },
 ];
 

@@ -1,6 +1,8 @@
 import { PageHeader } from "@/components/PageHeader";
 import { HeroPattern } from "@/features/dashboard/components/HeroPattern";
-import { DashboardHeader } from "../components/DashboardHeader";
+import { DashboardHeader } from "@/features/dashboard/components/DashboardHeader";
+import { TextInputPanel } from "@/features/dashboard/components/TextInputPanel";
+import { QuickActionsPanel } from "@/features/dashboard/components/QuickActionsPanel";
 
 export function DashboardView() {
   return (
@@ -9,8 +11,8 @@ export function DashboardView() {
       <HeroPattern />
       <div className="relative space-y-8 p-4 lg:p-16">
         <DashboardHeader />
-        {/* <TextInputPanel />
-        <QuickActionsPanel /> */}
+        <TextInputPanel />
+        <QuickActionsPanel />
       </div>
     </div>
   );
