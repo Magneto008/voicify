@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { Music } from "lucide-react";
 import { OrgSelectionForm } from "@/components/OrgSelectionForm";
 import { authClient } from "@/lib/auth-client";
+import { appName, authBackgroundImage } from "@/constants/app";
+import { routes } from "@/constants/routes";
 
 export default function OrgSelectionPage() {
   const router = useRouter();
@@ -13,7 +15,7 @@ export default function OrgSelectionPage() {
 
   useEffect(() => {
     if (!isPending && !session?.user) {
-      router.replace("/sign-in");
+      router.replace(routes.signIn);
     }
   }, [session?.user, isPending, router]);
 
@@ -29,7 +31,7 @@ export default function OrgSelectionPage() {
             <div className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
               <Music className="size-4" />
             </div>
-            Voicify
+            {appName}
           </div>
         </div>
 
@@ -42,7 +44,7 @@ export default function OrgSelectionPage() {
 
       <div className="relative hidden lg:block">
         <Image
-          src="/logo-bg.png"
+          src={authBackgroundImage}
           alt="Background"
           fill
           priority

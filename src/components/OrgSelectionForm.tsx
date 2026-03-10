@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Pencil, Trash2 } from "lucide-react";
 
 import { authClient } from "@/lib/auth-client";
+import { routes } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -59,7 +60,7 @@ export function OrgSelectionForm({
       return;
     }
 
-    router.replace("/");
+    router.replace(routes.home);
   }
 
   function startEdit(org: { id: string; name: string; slug: string }) {
@@ -224,7 +225,7 @@ export function OrgSelectionForm({
 
         <FieldDescription className="text-center">
           Need a new organization?{" "}
-          <Link href="/create-org" className="underline underline-offset-4">
+          <Link href={routes.createOrg} className="underline underline-offset-4">
             Create one
           </Link>
         </FieldDescription>

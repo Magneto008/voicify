@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { authClient } from "@/lib/auth-client";
+import { routes } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -63,7 +64,7 @@ export function CreateOrgForm({
       return;
     }
 
-    router.replace("/");
+    router.replace(routes.home);
   }
 
   return (
@@ -117,7 +118,7 @@ export function CreateOrgForm({
         </Field>
 
         <FieldDescription className="text-center">
-          <Link href="/org-selection" className="underline underline-offset-4">
+          <Link href={routes.orgSelection} className="underline underline-offset-4">
             Back to organization selection
           </Link>
         </FieldDescription>

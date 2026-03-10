@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 import { authClient } from "@/lib/auth-client";
+import { routes } from "@/constants/routes";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -35,7 +36,7 @@ export function SignInForm({
       return;
     }
 
-    router.replace(activeOrganization ? "/" : "/org-selection");
+    router.replace(activeOrganization ? routes.home : routes.orgSelection);
   }, [session?.user, isPending, activeOrganization, router]);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -88,7 +89,7 @@ export function SignInForm({
           <div className="flex items-center">
             <FieldLabel htmlFor="password">Password</FieldLabel>
             <Link
-              href="/forgot-password"
+              href={routes.forgotPassword}
               className="ml-auto text-sm underline-offset-4 hover:underline"
             >
               Forgot password?
@@ -121,7 +122,7 @@ export function SignInForm({
 
           <FieldDescription className="text-center">
             Dont have an account?{" "}
-            <Link href="/sign-up" className="underline underline-offset-4">
+            <Link href={routes.signUp} className="underline underline-offset-4">
               Sign up
             </Link>
           </FieldDescription>

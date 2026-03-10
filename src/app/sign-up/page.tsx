@@ -3,6 +3,7 @@
 import { Music } from "lucide-react";
 import { SignUpForm } from "@/components/SignUpForm";
 import Image from "next/image";
+import { appName, authBackgroundImage } from "@/constants/app";
 
 export default function SignUpPage() {
   return (
@@ -13,7 +14,7 @@ export default function SignUpPage() {
             <div className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
               <Music className="size-4" />
             </div>
-            Voicify
+            {appName}
           </div>
         </div>
 
@@ -26,7 +27,7 @@ export default function SignUpPage() {
 
       <div className="relative hidden lg:block">
         <Image
-          src="/logo-bg.png"
+          src={authBackgroundImage}
           alt="Background"
           fill
           priority

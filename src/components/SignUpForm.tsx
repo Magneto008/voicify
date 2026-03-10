@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 import { authClient } from "@/lib/auth-client";
+import { routes } from "@/constants/routes";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -40,12 +41,12 @@ export function SignUpForm({
         email,
         password,
         name,
-        callbackURL: "/",
+        callbackURL: routes.home,
       },
       {
         onRequest: () => {},
         onSuccess: () => {
-          router.replace("/");
+          router.replace(routes.home);
         },
         onError: (ctx) => {
           alert(ctx.error.message);
@@ -112,7 +113,7 @@ export function SignUpForm({
 
         <FieldDescription className="text-center">
           Already have an account?{" "}
-          <Link href="/sign-in" className="underline underline-offset-4">
+          <Link href={routes.signIn} className="underline underline-offset-4">
             Sign in
           </Link>
         </FieldDescription>
