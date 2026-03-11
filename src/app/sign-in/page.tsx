@@ -1,5 +1,3 @@
-"use client";
-
 import { SignInForm } from "@/components/SignInForm";
 import { Music } from "lucide-react";
 import Image from "next/image";

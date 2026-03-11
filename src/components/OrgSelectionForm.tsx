@@ -101,7 +101,6 @@ export function OrgSelectionForm({
       setSavingOrgId(null);
       return;
     }
-
     setSavingOrgId(null);
     cancelEdit();
   }
@@ -122,7 +121,6 @@ export function OrgSelectionForm({
       setDeletingOrgId(null);
       return;
     }
-
     setDeletingOrgId(null);
     setDeleteOrgId(null);
   }
