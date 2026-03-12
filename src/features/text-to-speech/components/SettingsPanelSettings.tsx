@@ -7,6 +7,7 @@ import { useStore } from "@tanstack/react-form";
 
 import { sliders } from "@/features/text-to-speech/data/sliders";
 import { ttsFormOptions } from "@/features/text-to-speech/components/TextToSpeechForm";
+import { VoiceSelector } from "@/features/text-to-speech/components/VoiceSelector";
 
 export function SettingsPanelSettings() {
   const form = useTypedAppFormContext(ttsFormOptions);
@@ -16,7 +17,7 @@ export function SettingsPanelSettings() {
     <>
       {/* Voice Style Dropdown Section */}
       <div className="border-b border-dashed p-4">
-        {/* <VoiceSelector /> */}
+        <VoiceSelector />
       </div>
 
       {/* Voice Adjustments Section */}
