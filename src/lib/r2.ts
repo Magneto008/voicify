@@ -10,6 +10,7 @@ import { env } from "./env";
 const r2 = new S3Client({
   region: "auto",
   endpoint: env.SB_ENDPOINT,
+  forcePathStyle: true,
   credentials: {
     accessKeyId: env.SB_ACCESS_KEY_ID,
     secretAccessKey: env.SB_SECRET_ACCESS_KEY,

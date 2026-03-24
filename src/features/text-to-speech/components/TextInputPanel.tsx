@@ -3,10 +3,6 @@
 import { Coins } from "lucide-react";
 import { useStore } from "@tanstack/react-form";
 
-// import { SettingsDrawer } from "./settings-drawer";
-// import { HistoryDrawer } from "./history-drawer";
-// import { VoiceSelectorButton } from "./voice-selector-button";
-
 import { Badge } from "@/components/ui/badge";
 import { Textarea } from "@/components/ui/textarea";
 import { useTypedAppFormContext } from "@/hooks/useAppForm";
@@ -17,7 +13,10 @@ import {
 } from "@/features/text-to-speech/data/constants";
 import { ttsFormOptions } from "@features/text-to-speech/components/TextToSpeechForm";
 import { GenerateButton } from "@features/text-to-speech/components/GenerateButton";
-// import { PromptSuggestions } from "@features/text-to-speech/components/PromptSuggestions";
+import { SettingsDrawer } from "@/features/text-to-speech/components/SettingsDrawer";
+import { VoiceSelectorButton } from "@/features/text-to-speech/components/VoiceSelectorButton";
+import { HistoryDrawer } from "@/features/text-to-speech/components/HistoryDrawer";
+import { PromptSuggestions } from "@features/text-to-speech/components/PromptSuggestions";
 
 export function TextInputPanel() {
   const form = useTypedAppFormContext(ttsFormOptions);
@@ -49,10 +48,10 @@ export function TextInputPanel() {
         {/* Mobile layout */}
         <div className="flex flex-col gap-3 lg:hidden">
           <div className="flex items-center gap-2">
-            {/* <SettingsDrawer>
+            <SettingsDrawer>
               <VoiceSelectorButton />
             </SettingsDrawer>
-            <HistoryDrawer /> */}
+            <HistoryDrawer />
           </div>
           <GenerateButton
             className="w-full"
@@ -90,9 +89,9 @@ export function TextInputPanel() {
           </div>
         ) : (
           <div className="hidden lg:block">
-            {/* <PromptSuggestions
+            <PromptSuggestions
               onSelect={(prompt) => form.setFieldValue("text", prompt)}
-            /> */}
+            />
           </div>
         )}
       </div>
